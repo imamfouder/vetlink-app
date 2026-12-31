@@ -4355,6 +4355,27 @@
         // =========================================================================
         // 13. FILE UPLOAD HANDLERS (CANVAS COMPRESSION -> API PHP)
         // =========================================================================
+        function showToast(msg, isError = false) {
+          const old = document.getElementById("vl-toast");
+          if (old) old.remove();
+          const el = document.createElement("div");
+          el.id = "vl-toast";
+          el.textContent = msg;
+          el.style.cssText = `
+        position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+        background: ${isError ? "#dc2626" : "#0f172a"}; color: #fff;
+        padding: 10px 18px; border-radius: 999px; font-size: 13px;
+        font-weight: 500; z-index: 99999; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        max-width: 90%; text-align: center;
+    `;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3000);
+        }
+
+        function getVetById(id) {
+          return (state.data?.vets || []).find((v) => eqId(v.id, id)) || null;
+        }
+
         function initFileUploads() {
           document
             .getElementById("upload-profile-photo")
