@@ -1943,10 +1943,13 @@
               ]);
               const toArr = (s) =>
                 s.docs.map((d) => ({ id: d.id, ...d.data() }));
+              const allUsers = toArr(uSnap).map(stripPass);
               return {
                 status: "success",
                 data: {
-                  users: toArr(uSnap).map(stripPass),
+                  users: allUsers,
+                  vets: allUsers.filter((u) => u.role === "vet"),
+                  owners: allUsers.filter((u) => u.role !== "vet"),
                   pets: toArr(pSnap),
                   appointments: toArr(aSnap),
                   messages: toArr(mSnap),
